@@ -1,0 +1,31 @@
+name: Cognitive Workbench browser check
+on:
+  pull_request:
+    paths:
+      - 'cognitive-workbench/**'
+      - 'tests/workbench_browser.py'
+      - '.github/workflows/workbench-check.yml'
+  workflow_run:
+    workflows: ['Publish Skill Atlas']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event_name == 'pull_request' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install selenium==4.29.0
+      - name: Exercise Workbench
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_run" ]; then
+            export WORKBENCH_URL="https://kalashree225.github.io/cognitive-workbench/?release=${GITHUB_SHA}"
+          else
+            python -m http.server 4173 --bind 127.0.0.1 >/tmp/workbench-server.log 2>&1 &
+            curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://localhost:4173/cognitive-workbench/ -o /dev/null
+          fi
+          python tests/workbench_browser.py

@@ -1,1 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cognitive Workbench</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body><header><div><small>PERSONAL DEVELOPMENT / LAB 01</small><h1>Cognitive Workbench</h1><p>Train deliberately. Explore widely. Leave room to live.</p></div><button id="export">Export journal</button></header><main><section class="hero"><div><small>DAILY PRACTICE</small><h2 id="progress">0 / 45 min</h2><progress id="bar" max="45" value="0"></progress><p id="date"></p></div><div><label for="mode">Daily capacity</label><select id="mode"><option value="45">Standard · 45 min</option><option value="15">Light · 15 min</option></select><p>Rest is not a missed task.</p></div></section><nav aria-label="Sections"><a href="#today">Today</a><a href="#explore">Explore</a><a href="#review">Review</a></nav><section id="today"><h2>Today's training</h2><div id="tasks" class="grid"></div></section><section id="explore"><h2>Intelligence atlas</h2><p>Choose one discipline for the week. Apply one idea to a real problem.</p><label for="discipline">Weekly exploration</label><select id="discipline"></select><p id="experiment"></p><div id="atlas" class="grid"></div></section><section id="review"><h2>Reflection & evidence</h2><label for="journal">What did you learn, test or change today?</label><textarea id="journal" rows="5" placeholder="Observation → interpretation → next experiment"></textarea><p id="status" role="status"></p><h3>Last seven days</h3><div id="history"></div><p class="muted">Practice minutes measure activity, not IQ or clinical improvement. Data stays in this browser; export a backup regularly.</p></section></main><footer>Local-first · No accounts · No AI keys · No astrology</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171323">
+<title>Cognitive Workbench</title><link rel="stylesheet" href="./style.css?v=2"><script defer src="./app.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><a class="brand" href="#today"><i aria-hidden="true">◎</i><b>Cognitive<br>Workbench</b></a>
+<nav aria-label="Workspace"><a href="#today">Today</a><a href="#explore">Explore</a><a href="#review">Review</a><a href="#resources">Resources</a></nav>
+<small>Private practice journal</small></header>
+<main id="main" tabindex="-1">
+<header class="top"><b>Cognitive Workbench</b><time id="date"></time></header>
+<section id="today">
+<div class="hero"><canvas id="art" width="880" height="520" aria-hidden="true"></canvas><div class="copy"><span class="eyebrow">Daily practice</span><h1>Train attention.<br><em>Speak with clarity.</em></h1><p>Practice a steadier voice, clearer thinking, and one useful next action.</p><button class="primary" id="start">Start practice</button></div></div>
+<div class="dashboard"><div><div class="sectionhead"><h2>Today’s session</h2><label class="pace">Pace <select id="mode"><option value="15">Light · 15 min</option><option value="45">Standard · 45 min</option></select></label></div><ul id="tasks"></ul></div>
+<aside><article><h3>Daily progress</h3><strong class="metric" id="total"></strong><progress id="bar" aria-label="Daily progress"></progress><p id="complete"></p></article><article><h3>Last seven days</h3><div id="chart"></div><a href="#review">View weekly review →</a></article></aside></div>
+</section>
+<section id="explore" hidden><h1>Explore a capability</h1><p>Try one idea in a real situation and look for an observable result.</p><div class="cards"><article><label for="week">Eight-week practice path</label><select id="week"></select><p id="milestone"></p></article><article><label for="discipline">Weekly discipline</label><select id="discipline"></select><p id="experiment"></p></article></div><h2>Intelligence atlas</h2><div class="cards" id="atlas"></div></section>
+<section id="review" hidden><h1>Review your practice</h1><div class="cards"><article><h2>Practice journal</h2><label for="journal-date">Entry date</label><input type="date" id="journal-date"><label for="journal">What did you try, notice, or change?</label><textarea id="journal" rows="7" placeholder="Next time I’ll test…"></textarea><p role="status" id="status"></p><button id="export">Export journal</button></article><article><h2>Last seven days</h2><div id="history"></div></article></div></section>
+<section id="resources" hidden><h1>Practice resources</h1><p>Choose a guide and take one idea into your next session.</p><div class="cards" id="sources"></div></section>
+</main>
+<dialog id="drill" aria-labelledby="drill-title"><button id="close" aria-label="Close drill">×</button><span class="eyebrow" id="meta"></span><h2 id="drill-title"></h2><ol id="steps"></ol><div class="timer"><output id="clock" role="timer"></output><button id="timer">Start timer</button><button id="reset">Reset</button></div><button id="finish" class="primary">Mark complete</button></dialog>
+</body></html>
